@@ -34,7 +34,7 @@ body {
   background: var(--surface); color: var(--text); font: 400 17px/1.45 Selawik, "Segoe UI", system-ui, sans-serif;
 }
 h1, h2, p { margin: 0; }
-html[lang="en"] [lang="pt-BR"], html[lang="pt-BR"] [lang="en"] { display: none; }
+html[lang="pt-BR"] body [lang]:not([lang="pt-BR"]), html[lang="en"] body [lang]:not([lang="en"]), html[lang="es"] body [lang]:not([lang="es"]) { display: none; }
 
 header { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 8px 24px; }
 h1 { font-size: clamp(1.75rem, 1.3rem + 1.9vw, 3rem); line-height: 1.1; font-weight: 600; letter-spacing: -0.01em; }
@@ -108,39 +108,48 @@ footer { align-self: end; color: var(--secondary); font-size: 14px; }
   <div class="languages" role="group" aria-label="Idioma / Language">
     <button type="button" data-language="pt-BR" aria-label="Português (Brasil)">PT</button>
     <button type="button" data-language="en" aria-label="English">EN</button>
+    <button type="button" data-language="es" aria-label="Español">ES</button>
   </div>
   <p class="lead" lang="pt-BR">Três laboratórios de engenharia: mude os dados e veja por que o resultado muda.</p>
   <p class="lead" lang="en">Three engineering laboratories: change the inputs and see why the result changes.</p>
+  <p class="lead" lang="es">Tres laboratorios de ingeniería: cambia los datos y mira por qué cambia el resultado.</p>
 </header>
 <main>
   <a class="cover numerical" data-lab="numerical" href="https://cassiomura.github.io/Numerical-Fundamentals/">
     <div class="words"><h2>Numerical <span>Fundamentals</span></h2>{{ARROW}}
       <p lang="pt-BR">Métodos numéricos</p>
-      <p lang="en">Numerical methods</p></div>
+      <p lang="en">Numerical methods</p>
+      <p lang="es">Métodos numéricos</p></div>
     <p class="explain" lang="pt-BR">A tangente cruza o eixo no próximo palpite. Repita, e você chega à raiz.</p>
     <p class="explain" lang="en">The tangent crosses the axis at the next guess. Repeat, and you reach the root.</p>
+    <p class="explain" lang="es">La tangente cruza el eje en la siguiente aproximación. Repite y llegas a la raíz.</p>
     <div class="drawing">{{NUMERICAL}}</div>
   </a>
   <a class="cover cae" data-lab="cae" href="https://cassiomura.github.io/cae-fundamentals-web/">
     <div class="words"><h2>CAE <span>Fundamentals</span></h2>{{ARROW}}
       <p lang="pt-BR">Elementos finitos</p>
-      <p lang="en">Finite elements</p></div>
+      <p lang="en">Finite elements</p>
+      <p lang="es">Elementos finitos</p></div>
     <p class="explain" lang="pt-BR">A força puxa a ponta, cada elemento se deforma e a placa se curva.</p>
     <p class="explain" lang="en">The force pulls the tip, each element deforms and the plate bends.</p>
+    <p class="explain" lang="es">La fuerza tira del extremo, cada elemento se deforma y la placa se curva.</p>
     <p class="note" lang="pt-BR">Deslocamentos ampliados. <span class="small-screen">Este laboratório funciona melhor no computador.</span></p>
     <p class="note" lang="en">Displacements magnified. <span class="small-screen">This laboratory works best on a computer.</span></p>
+    <p class="note" lang="es">Desplazamientos ampliados. <span class="small-screen">Este laboratorio funciona mejor en una computadora.</span></p>
     <div class="drawing">{{CAE}}</div>
   </a>
   <a class="cover statistical" data-lab="statistical" href="https://cassiomura.github.io/statistical-fundamentals-web/">
     <div class="words"><h2>Statistical <span>Fundamentals</span></h2>{{ARROW}}
       <p lang="pt-BR">Estatística para otimização</p>
-      <p lang="en">Statistics for optimization</p></div>
+      <p lang="en">Statistics for optimization</p>
+      <p lang="es">Estadística para optimización</p></div>
     <p class="explain" lang="pt-BR">A descida parte de um ponto simulado e chega a um dos mínimos.</p>
     <p class="explain" lang="en">The descent starts from a simulated point and reaches one of the minima.</p>
+    <p class="explain" lang="es">El descenso parte de un punto simulado y llega a uno de los mínimos.</p>
     <div class="drawing">{{STATISTICAL}}</div>
   </a>
 </main>
-<footer>© 2026 Cássio Murakami. <span lang="pt-BR">Todos os direitos reservados.</span><span lang="en">All rights reserved.</span></footer>
+<footer>© 2026 Cássio Murakami. <span lang="pt-BR">Todos os direitos reservados.</span><span lang="en">All rights reserved.</span><span lang="es">Todos los derechos reservados.</span></footer>
 <script>
 {
   // The first visit follows the browser; the choice is remembered where the browser allows it.
@@ -152,7 +161,8 @@ footer { align-self: end; color: var(--secondary); font-size: 14px; }
   };
   let kept = null;
   try { kept = localStorage.getItem(KEY); } catch { /* private window */ }
-  show(["pt-BR", "en"].includes(kept) ? kept : (navigator.language || "").toLowerCase().startsWith("pt") ? "pt-BR" : "en");
+  const spoken = (navigator.language || "").toLowerCase();
+  show(["pt-BR", "en", "es"].includes(kept) ? kept : spoken.startsWith("pt") ? "pt-BR" : spoken.startsWith("es") ? "es" : "en");
   for (const button of buttons) button.addEventListener("click", () => {
     show(button.dataset.language);
     try { localStorage.setItem(KEY, button.dataset.language); } catch { /* private window */ }
